@@ -157,6 +157,31 @@ class Score:
         self.img = self.fonto.render(f"Score: {self.value}", 0, self.color)
         screen.blit(self.img, self.rct)
 
+class Explosion:
+    """
+    爆発に関するクラス
+    """
+    def __init__(self, obj: "Bomb", life: int):
+        """
+        爆弾が爆発するエフェクトを生成する
+        引数1 obj：爆発するBombインスタンス
+        引数2 life：爆発時間
+        """
+        img = pg.image.load("fig/explosion.gif")
+        self.imgs = [img, pg.transform.flip(img, 1, 1)]
+        self.rct = self.imgs[0].get_rect(center=obj.rct.center)
+        self.life = life
+
+    def update(self, screen: pg.Surface):
+        """
+        爆発時間を1減算した爆発経過時間_lifeに応じて爆発画像を切り替えることで
+        爆発エフェクトを表現する
+        引数 screen：画面Surface
+        """
+        self.life -= 1
+        if self.life > 0:
+            screen.blit(self.imgs[self.life // 10 % 2], self.rct)
+
 
 
 
@@ -169,6 +194,7 @@ def main():
     bombs = [Bomb((255, 0, 0), 10) for _ in range(NUM_OF_BOMBS)]
     #beam = None  # ゲーム初期化時にはビームは存在しない
     beams = []
+    exps = []
     clock = pg.time.Clock()
     tmr = 0
     while True:
@@ -205,12 +231,12 @@ def main():
 
                         bird.change_img(6, screen)
                         score.value += 1  # スコアを1点加算
+                        exps.append(Explosion(bomb, 50))
                         pg.display.update()
         bombs = [bomb for bomb in bombs if bomb is not None]
         beams = [beam for beam in beams if beam is not None and check_bound(beam.rct) == (True, True)]
+        exps = [exp for exp in exps if exp.life > 0]  # 表示時間が残っている爆発だけを残す
 
-        # Noneでない爆弾だけのリストに更新する
-        bombs = [bomb for bomb in bombs if bomb is not None]
 
         key_lst = pg.key.get_pressed()
         bird.update(key_lst, screen)
@@ -220,6 +246,8 @@ def main():
             beam.update(screen)   
         for bomb in bombs:
             bomb.update(screen)
+        for exp in exps:  # 爆発エフェクトを描画
+            exp.update(screen)
         score.update(screen)  # スコアを描画
         pg.display.update()
         tmr += 1
