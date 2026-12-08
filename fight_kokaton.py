@@ -158,18 +158,26 @@ def main():
                 beam = Beam(bird)            
         screen.blit(bg_img, [0, 0])
         
-        if bird.rct.colliderect(bomb.rct):
-            # ゲームオーバー時に，こうかとん画像を切り替え，1秒間表示させる
-            bird.change_img(8, screen)
-            pg.display.update()
-            time.sleep(1)
-            return
+        if bomb is not None:  # 爆弾が存在するときだけ判定する
+            if bird.rct.colliderect(bomb.rct):
+                # ゲームオーバー時に，こうかとん画像を切り替え，1秒間表示させる
+                bird.change_img(8, screen)
+                pg.display.update()
+                time.sleep(1)
+                return
+
+        if bomb is not None:  # 爆弾が存在し，かつ
+            if beam is not None:  # ビームも存在するときだけ衝突判定する
+                if beam.rct.colliderect(bomb.rct):  # ビームと爆弾が衝突したら
+                    beam = None  # ビームを消滅させる
+                    bomb = None  # 爆弾を消滅させる
 
         key_lst = pg.key.get_pressed()
         bird.update(key_lst, screen)
-        if beam is not None:
+        if beam is not None:  # ビームが存在するときだけ更新・描画する
             beam.update(screen)   
-        bomb.update(screen)
+        if bomb is not None:  # 爆弾が存在するときだけ更新・描画する
+            bomb.update(screen)
         pg.display.update()
         tmr += 1
         clock.tick(50)
