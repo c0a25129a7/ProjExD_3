@@ -150,6 +150,7 @@ class Bomb:
             self.vy *= -1
         self.rct.move_ip(self.vx, self.vy)
         screen.blit(self.img, self.rct)
+  # Issue2
 
 class Score:
     """
@@ -166,6 +167,7 @@ class Score:
     def update(self, screen: pg.Surface):
         self.img = self.fonto.render(f"Score: {self.value}", 0, self.color)
         screen.blit(self.img, self.rct)
+  # Issue2
 
 class Explosion:
     """
