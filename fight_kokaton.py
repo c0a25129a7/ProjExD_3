@@ -84,7 +84,7 @@ class Bird:
         screen.blit(self.img, self.rct)
 
 
-class beam:
+class Beam:
     """
     こうかとんが放つビームに関するクラス
     """
@@ -94,9 +94,9 @@ class beam:
         引数 bird：ビームを放つこうかとん（Birdインスタンス）
         """
         self.img = pg.image.load(f"fig/beam.png")
-        self.rct = self.img_rect()
-        self.rct.centery = bird.rct.center
-        self.rct.left = bird.rct,right
+        self.rct = self.img.get_rect()
+        self.rct.centery = bird.rct.centery
+        self.rct.left = bird.rct.right
         self.vx, self.vy = +5, 0
 
     def update(self, screen: pg.Surface):
