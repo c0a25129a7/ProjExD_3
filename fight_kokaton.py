@@ -171,6 +171,8 @@ def main():
                 if beam.rct.colliderect(bomb.rct):  # ビームと爆弾が衝突したら
                     beam = None  # ビームを消滅させる
                     bomb = None  # 爆弾を消滅させる
+                    bird.change_img(6, screen)  # 喜ぶこうかとん画像に切り替え
+                    pg.display.update()          # 画面を更新して反映
 
         key_lst = pg.key.get_pressed()
         bird.update(key_lst, screen)
